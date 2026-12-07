@@ -14,3 +14,12 @@
 - 새 무드보드: `boards/vol02.html` 같은 페이지를 만들고 `assets/boards.js` 에 한 줄 추가.
   새 페이지에는 `<link rel="stylesheet" href="../assets/menu.css">` 와
   `<script src="../assets/boards.js"></script><script src="../assets/menu.js"></script>` 를 넣으면 됩니다.
+
+## 무드보드 목록
+| Vol | 페이지 |
+|---|---|
+| 01 | `index.html` — Mini Pochette |
+| 02 | `boards/pochette-eva.html` — Pochette Eva |
+| 03 | `boards/gucci-gg-chain-mini.html` — GG Chain Mini |
+
+공통 레이아웃은 `assets/board.css`, 가격 표시는 `assets/price.js`(스펙 표의 `#price`에 `data-price-src="...json"`)가 담당합니다.

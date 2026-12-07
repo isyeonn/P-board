@@ -7,109 +7,7 @@
 <link rel="preconnect" href="https://fonts.googleapis.com">
 <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
 <link href="https://fonts.googleapis.com/css2?family=Cormorant+Garamond:ital,wght@0,400;0,600;1,400&family=Noto+Sans+KR:wght@300;400;500&display=swap" rel="stylesheet">
-<style>
-  :root{
-    --cocoa:#4a2e1c; --monogram:#6b4428; --vachetta:#d6a57a; --honey:#c48a55;
-    --brass:#c4a052; --cream:#f3eadc; --paper:#faf6ef; --ink:#221710; --rose:#d9b8a6; --sage:#9aa58b;
-    --serif:"Cormorant Garamond", Georgia, serif;
-    --sans:"Noto Sans KR", system-ui, sans-serif;
-  }
-  *{box-sizing:border-box;margin:0;padding:0}
-  html{scroll-behavior:smooth}
-  [data-menu]{scroll-margin-top:24px}
-  body{background:var(--paper);color:var(--ink);font-family:var(--sans);font-weight:300;line-height:1.6}
-  header{padding:72px 6vw 40px;display:flex;justify-content:space-between;align-items:flex-end;gap:24px;flex-wrap:wrap;border-bottom:1px solid #e4d8c6}
-  header .eyebrow{letter-spacing:.35em;font-size:.72rem;text-transform:uppercase;color:var(--monogram)}
-  header h1{font-family:var(--serif);font-weight:400;font-size:clamp(3rem,8vw,6.5rem);line-height:.95;margin-top:12px}
-  header h1 em{color:var(--honey)}
-  header p.lead{max-width:340px;font-size:.92rem;color:#5b4a3d}
-
-  main{padding:40px 6vw 80px}
-  .board{display:grid;grid-template-columns:repeat(12,1fr);grid-auto-rows:90px;gap:14px}
-  .tile{position:relative;border-radius:4px;overflow:hidden;box-shadow:0 1px 2px rgba(0,0,0,.05)}
-  .tile .label{position:absolute;left:14px;bottom:12px;font-size:.68rem;letter-spacing:.25em;text-transform:uppercase;color:rgba(255,255,255,.92)}
-  .tile .label.dark{color:var(--ink)}
-
-  /* hero illustration */
-  .hero{grid-column:1/8;grid-row:span 6;background:radial-gradient(ellipse at 30% 20%,#efe2cf,#d9c4a8 70%);display:flex;align-items:center;justify-content:center}
-  .hero svg{width:78%;max-width:560px;filter:drop-shadow(0 30px 30px rgba(74,46,28,.28))}
-  .hero img{width:82%;max-width:600px;max-height:92%;object-fit:contain;mix-blend-mode:multiply;filter:drop-shadow(0 30px 30px rgba(74,46,28,.22))}
-  .hero svg.fallback{display:none}
-  .hero.img-failed img{display:none}
-  .hero.img-failed svg.fallback{display:block}
-
-  /* swatches */
-  .palette{grid-column:8/13;grid-row:span 3;display:grid;grid-template-columns:repeat(5,1fr);background:#fff}
-  .sw{display:flex;flex-direction:column;justify-content:flex-end;padding:10px;font-size:.62rem;letter-spacing:.08em}
-  .sw b{display:block;font-weight:500;font-size:.68rem}
-
-  .spec{grid-column:8/13;grid-row:span 3;background:var(--cocoa);color:var(--cream);padding:22px 28px;display:flex;flex-direction:column;justify-content:center}
-  .spec h3{font-family:var(--sans);font-weight:500;font-size:.66rem;letter-spacing:.35em;text-transform:uppercase;color:var(--vachetta);margin-bottom:12px}
-  .spec .dims{display:grid;grid-template-columns:repeat(3,1fr);gap:10px;padding-bottom:14px;border-bottom:1px solid rgba(243,234,220,.18)}
-  .spec .dims div{font-size:.62rem;letter-spacing:.2em;text-transform:uppercase;color:rgba(243,234,220,.6)}
-  .spec .dims b{display:block;font-family:var(--serif);font-weight:400;font-size:clamp(1.7rem,2.6vw,2.4rem);letter-spacing:0;color:var(--cream);line-height:1.1;text-transform:none}
-  .spec .dims b small{font-size:.5em;color:var(--vachetta);margin-left:2px}
-  .spec dl{display:grid;grid-template-columns:auto 1fr;gap:5px 18px;margin-top:12px;font-size:.78rem}
-  .spec dt{color:var(--vachetta);font-size:.62rem;letter-spacing:.2em;text-transform:uppercase;padding-top:2px}
-  .spec dd{color:rgba(243,234,220,.9)}
-
-  /* texture tiles */
-  .canvas{grid-column:1/4;grid-row:span 3;background:
-     repeating-linear-gradient(45deg,rgba(0,0,0,.06) 0 2px,transparent 2px 5px),
-     repeating-linear-gradient(-45deg,rgba(255,255,255,.05) 0 2px,transparent 2px 5px),
-     linear-gradient(135deg,#7a4f31,#583620)}
-  .leather{grid-column:4/7;grid-row:span 3;background:
-     radial-gradient(circle at 20% 30%,rgba(255,255,255,.25),transparent 40%),
-     radial-gradient(circle at 80% 80%,rgba(120,70,30,.25),transparent 45%),
-     linear-gradient(160deg,#e6bb8e,#c58c5a)}
-  .brass{grid-column:7/9;grid-row:span 3;background:
-     radial-gradient(circle at 35% 30%,#fff6d6 0,#e2c27a 18%,#b48a3c 45%,#7d5c22 75%,#c9a352 100%)}
-  .silk{grid-column:9/13;grid-row:span 3;background:
-     linear-gradient(115deg,#ead6c8 0%,#f7ece4 22%,#d9b8a6 40%,#f3e4da 58%,#cfa999 80%,#f1e2d7 100%)}
-
-  /* keyword tile */
-  .keywords{grid-column:1/6;grid-row:span 4;background:var(--cream);padding:30px;display:flex;flex-wrap:wrap;align-content:center;gap:10px 14px}
-  .keywords span{font-family:var(--serif);font-size:clamp(1.1rem,2vw,1.7rem);color:var(--cocoa)}
-  .keywords span:nth-child(odd){font-style:italic;color:var(--honey)}
-  .keywords span.big{font-size:clamp(2rem,3.6vw,3rem)}
-
-  /* scenes */
-  .scene{display:flex;align-items:flex-end}
-  .paris{grid-column:6/10;grid-row:span 4;background:
-     linear-gradient(to top,rgba(34,23,16,.55),transparent 55%),
-     linear-gradient(180deg,#d8c3a5 0%,#e9d9c0 45%,#b08967 46%,#8f6a4b 100%)}
-  .paris svg,.night svg{position:absolute;inset:0;width:100%;height:100%}
-  .night{grid-column:10/13;grid-row:span 4;background:
-     radial-gradient(circle at 70% 25%,rgba(244,210,140,.55),transparent 25%),
-     linear-gradient(180deg,#1f1a24,#3a2a2a 70%,#4a2e1c)}
-
-  /* outfits */
-  section.looks{margin-top:70px}
-  h2{font-family:var(--serif);font-weight:400;font-size:clamp(2rem,4vw,3.2rem)}
-  h2 small{display:block;font-family:var(--sans);font-size:.7rem;letter-spacing:.35em;text-transform:uppercase;color:var(--monogram);margin-bottom:6px}
-  .look-grid{display:grid;grid-template-columns:repeat(auto-fit,minmax(240px,1fr));gap:18px;margin-top:28px}
-  .look{background:#fff;border:1px solid #ece2d3;padding:22px}
-  .look .chips{display:flex;gap:6px;margin-bottom:16px}
-  .look .chips i{width:34px;height:34px;border-radius:50%;border:1px solid rgba(0,0,0,.08)}
-  .look h3{font-family:var(--serif);font-weight:600;font-size:1.45rem}
-  .look .tag{font-size:.65rem;letter-spacing:.25em;text-transform:uppercase;color:var(--honey)}
-  .look ul{list-style:none;margin-top:12px;font-size:.88rem;color:#4e3f34}
-  .look li{padding:5px 0;border-bottom:1px dashed #eadfcf}
-  .look li:last-child{border:0}
-
-  footer{padding:30px 6vw;border-top:1px solid #e4d8c6;font-size:.72rem;color:#8a7867;display:flex;justify-content:space-between;flex-wrap:wrap;gap:10px}
-
-  @media (max-width:820px){
-    .board{grid-template-columns:repeat(6,1fr);grid-auto-rows:70px}
-    .hero{grid-column:1/7;grid-row:span 5}
-    .palette{grid-column:1/7;grid-row:span 2}
-    .spec{grid-column:1/7;grid-row:span 4}
-    .canvas,.leather{grid-column:span 3;grid-row:span 2}
-    .brass{grid-column:1/3;grid-row:span 2}.silk{grid-column:3/7;grid-row:span 2}
-    .keywords{grid-column:1/7;grid-row:span 4}
-    .paris{grid-column:1/7;grid-row:span 4}.night{grid-column:1/7;grid-row:span 3}
-  }
-</style>
+<link rel="stylesheet" href="assets/board.css">
 <link rel="stylesheet" href="assets/menu.css">
 </head>
 <body>
@@ -190,7 +88,7 @@
         <dt>Closure</dt><dd>지퍼</dd>
         <dt>Strap</dt><dd>탈착 가능한 골드 체인 (손목 / 핸들 연결)</dd>
         <dt>Ref.</dt><dd>M58009</dd>
-        <dt>Price</dt><dd id="price"><a href="https://kr.louisvuitton.com/kor-kr/products/mini-pochette-accessoires-monogram-001025/M58009" target="_blank" rel="noopener" style="color:inherit">공식 사이트에서 확인 ↗</a></dd>
+        <dt>Price</dt><dd id="price" data-price-src="assets/price.json"><a href="https://kr.louisvuitton.com/kor-kr/products/mini-pochette-accessoires-monogram-001025/M58009" target="_blank" rel="noopener" style="color:inherit">공식 사이트에서 확인 ↗</a></dd>
       </dl>
     </div>
 
@@ -261,14 +159,7 @@
   <span>개인 스타일링 레퍼런스용 팬 무드보드입니다. 브랜드와 무관합니다. 대표 이미지 © <a href="https://kr.louisvuitton.com" style="color:inherit">Louis Vuitton</a> (공식 사이트에서 직접 불러옴), 그 외 이미지는 직접 그린 일러스트입니다.</span>
 </footer>
 
-<script>
-  // assets/price.json (매일 자동 갱신) 에서 가격을 읽어 스펙 표에 표시
-  fetch("assets/price.json", {cache: "no-store"}).then(r => r.json()).then(d => {
-    if (!d.display) return;
-    const el = document.getElementById("price");
-    el.innerHTML = '<b style="font-weight:500">' + d.display + '</b> <small style="opacity:.6">· ' + d.checked_at.split(" ")[0] + ' 기준</small>';
-  }).catch(() => {});
-</script>
+<script src="assets/price.js"></script>
 <script src="assets/boards.js"></script>
 <script src="assets/menu.js"></script>
 </body>

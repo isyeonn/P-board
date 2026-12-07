@@ -1,0 +1,150 @@
+<!DOCTYPE html>
+<html lang="ko">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>Mood Board — Pochette Eva</title>
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Cormorant+Garamond:ital,wght@0,400;0,600;1,400&family=Noto+Sans+KR:wght@300;400;500&display=swap" rel="stylesheet">
+<link rel="stylesheet" href="../assets/board.css">
+<link rel="stylesheet" href="../assets/menu.css">
+<style>
+  /* Vol.02 — Day-to-night: 모노그램 브라운 + 샴페인 골드 + 블랙 */
+  :root{ --cocoa:#2b1f19; --monogram:#5e3d26; --honey:#b8925a; --vachetta:#d9b48a; --paper:#f8f5f0; --cream:#efe6d8; }
+  .hero{background:radial-gradient(ellipse at 70% 25%,#f3ece2,#d6c7b3 72%)}
+  .canvas{background:repeating-linear-gradient(45deg,rgba(0,0,0,.07) 0 2px,transparent 2px 5px),linear-gradient(135deg,#6a462c,#4a301e)}
+  .leather{background:radial-gradient(circle at 25% 25%,rgba(255,255,255,.3),transparent 40%),linear-gradient(160deg,#e9c9a2,#c99b6a)}
+  .brass{background:radial-gradient(circle at 35% 30%,#fffbe8 0,#efdcaa 20%,#c8aa6a 48%,#8d7236 78%,#d9bf85 100%)}
+  .silk{background:linear-gradient(115deg,#1d1a1c 0%,#3a3438 25%,#151314 45%,#4a4247 65%,#1d1a1c 100%)}
+  .paris{background:linear-gradient(to top,rgba(43,31,25,.55),transparent 55%),linear-gradient(180deg,#e7dccd 0%,#efe5d6 50%,#bfa58a 51%,#9c8167 100%)}
+  .night{background:radial-gradient(circle at 30% 20%,rgba(239,220,170,.5),transparent 28%),linear-gradient(180deg,#111014,#2a2226 70%,#3a2a22)}
+</style>
+</head>
+<body>
+
+<header data-menu="Intro">
+  <div>
+    <div class="eyebrow">Mood Board · Vol.02 · Accessory Study</div>
+    <h1>Pochette <em>Eva</em></h1>
+  </div>
+</header>
+
+<main>
+  <div class="board">
+
+    <div class="tile hero" data-menu="Key Piece">
+      <svg viewBox="0 0 400 300" xmlns="http://www.w3.org/2000/svg" aria-label="슬림 클러치 일러스트">
+        <defs>
+          <pattern id="e-dots" width="24" height="24" patternUnits="userSpaceOnUse">
+            <rect width="24" height="24" fill="#5e3d26"/>
+            <circle cx="6" cy="6" r="1.5" fill="#a5794c" opacity=".55"/><circle cx="18" cy="18" r="1.5" fill="#a5794c" opacity=".55"/>
+          </pattern>
+          <linearGradient id="e-shade" x1="0" y1="0" x2="0" y2="1">
+            <stop offset="0" stop-color="#fff" stop-opacity=".18"/><stop offset=".5" stop-color="#fff" stop-opacity="0"/><stop offset="1" stop-color="#000" stop-opacity=".25"/>
+          </linearGradient>
+          <linearGradient id="e-gold" x1="0" y1="0" x2="1" y2="1">
+            <stop offset="0" stop-color="#fbeec4"/><stop offset=".5" stop-color="#c8aa6a"/><stop offset="1" stop-color="#8d7236"/>
+          </linearGradient>
+        </defs>
+        <!-- long chain -->
+        <path d="M62 150 C 40 20, 360 20, 338 150" fill="none" stroke="url(#e-gold)" stroke-width="3.5" stroke-dasharray="8 4" stroke-linecap="round"/>
+        <circle cx="62" cy="152" r="6" fill="none" stroke="url(#e-gold)" stroke-width="3"/>
+        <circle cx="338" cy="152" r="6" fill="none" stroke="url(#e-gold)" stroke-width="3"/>
+        <!-- slim clutch body -->
+        <rect x="50" y="158" width="300" height="104" rx="12" fill="url(#e-dots)"/>
+        <rect x="50" y="158" width="300" height="104" rx="12" fill="url(#e-shade)"/>
+        <rect x="50" y="158" width="300" height="12" rx="6" fill="#d9b48a"/>
+        <line x1="58" y1="164" x2="342" y2="164" stroke="#8a5a34" stroke-dasharray="3 3"/>
+        <!-- side leather tabs -->
+        <rect x="46" y="176" width="12" height="24" rx="3" fill="#d9b48a"/>
+        <rect x="342" y="176" width="12" height="24" rx="3" fill="#d9b48a"/>
+        <!-- zip pull -->
+        <rect x="312" y="159" width="10" height="10" rx="2" fill="url(#e-gold)"/>
+        <path d="M317 169 L317 196" stroke="#d9b48a" stroke-width="6" stroke-linecap="round"/>
+        <rect x="60" y="176" width="280" height="78" rx="8" fill="none" stroke="#d9b48a" stroke-opacity=".5" stroke-dasharray="4 4"/>
+      </svg>
+      <span class="label dark">Key Piece — Pochette Eva · Illustration</span>
+    </div>
+
+    <div class="tile palette">
+      <div class="sw" style="background:#2b1f19;color:#efe6d8"><b>Espresso</b>#2B1F19</div>
+      <div class="sw" style="background:#5e3d26;color:#efe6d8"><b>Canvas</b>#5E3D26</div>
+      <div class="sw" style="background:#d9b48a"><b>Vachetta</b>#D9B48A</div>
+      <div class="sw" style="background:#c8aa6a"><b>Champagne</b>#C8AA6A</div>
+      <div class="sw" style="background:#151314;color:#efe6d8"><b>Noir</b>#151314</div>
+    </div>
+
+    <div class="tile spec" data-menu="Spec">
+      <h3>Spec · Pochette Eva</h3>
+      <div class="dims">
+        <div>Length<b>—</b></div>
+        <div>Height<b>—</b></div>
+        <div>Width<b>—</b></div>
+      </div>
+      <dl>
+        <dt>Material</dt><dd>모노그램 코팅 캔버스 · 레더 트리밍</dd>
+        <dt>Chain</dt><dd>체인 스트랩 (드롭 24cm)</dd>
+        <dt>Ref.</dt><dd>M13567</dd>
+        <dt>Price</dt><dd id="price">가격 미입력</dd>
+      </dl>
+    </div>
+
+    <div class="tile canvas" data-menu="Textures"><span class="label">Coated Canvas</span></div>
+    <div class="tile leather"><span class="label">Honey Leather Trim</span></div>
+    <div class="tile brass"><span class="label">Champagne Gold Chain</span></div>
+    <div class="tile silk"><span class="label">Black Satin</span></div>
+
+    <div class="tile keywords" data-menu="Keywords">
+      <span class="big">Day to Night</span><span>slim</span><span>soirée</span>
+      <span>champagne</span><span class="big">Clutch</span><span>cocktail hour</span>
+      <span>little black dress</span><span>gilded</span><span>refined</span><span class="big">Élégance</span>
+    </div>
+
+    <div class="tile scene paris" data-menu="Scenes">
+      <svg viewBox="0 0 400 360" preserveAspectRatio="xMidYMax slice">
+        <!-- gallery wall frames -->
+        <rect x="40" y="40" width="90" height="110" fill="none" stroke="#9c8167" stroke-width="4"/>
+        <rect x="160" y="60" width="80" height="80" fill="none" stroke="#9c8167" stroke-width="4"/>
+        <rect x="270" y="30" width="90" height="120" fill="none" stroke="#9c8167" stroke-width="4"/>
+        <!-- bench -->
+        <rect x="90" y="268" width="220" height="14" fill="#2b1f19"/>
+        <rect x="104" y="282" width="8" height="60" fill="#2b1f19"/><rect x="288" y="282" width="8" height="60" fill="#2b1f19"/>
+        <!-- clutch on bench -->
+        <rect x="200" y="246" width="60" height="22" rx="3" fill="#5e3d26"/>
+        <rect x="200" y="246" width="60" height="4" rx="2" fill="#d9b48a"/>
+      </svg>
+      <span class="label">Scene 01 · Gallery Afternoon</span>
+    </div>
+
+    <div class="tile scene night">
+      <svg viewBox="0 0 300 360" preserveAspectRatio="xMidYMax slice">
+        <g fill="#efdcaa"><circle cx="60" cy="50" r="1.5"/><circle cx="200" cy="40" r="1"/><circle cx="250" cy="110" r="1.2"/><circle cx="30" cy="140" r="1"/></g>
+        <!-- champagne coupe -->
+        <path d="M95 190 q25 22 50 0 z" fill="#efdcaa" opacity=".85"/>
+        <rect x="118" y="200" width="4" height="58" fill="#efe6d8" opacity=".6"/>
+        <ellipse cx="120" cy="260" rx="20" ry="4" fill="#efe6d8" opacity=".6"/>
+        <!-- clutch with chain -->
+        <path d="M168 232 C 160 170, 262 170, 254 232" fill="none" stroke="#c8aa6a" stroke-width="2" stroke-dasharray="4 2"/>
+        <rect x="164" y="232" width="94" height="36" rx="5" fill="#5e3d26"/>
+        <rect x="164" y="232" width="94" height="5" rx="2" fill="#d9b48a"/>
+      </svg>
+      <span class="label">Scene 02 · Cocktail Hour</span>
+    </div>
+  </div>
+
+  <section class="looks" data-menu="Styling">
+    <h2><small>Styling Directions</small>세 가지 코디 무드</h2>
+  </section>
+</main>
+
+<footer>
+  <span>Mood Board — Pochette Eva Study</span>
+  <span>개인 스타일링 레퍼런스용 팬 무드보드입니다. 브랜드와 무관하며, 이미지는 직접 그린 일러스트입니다.</span>
+</footer>
+
+<script src="../assets/price.js"></script>
+<script src="../assets/boards.js"></script>
+<script src="../assets/menu.js"></script>
+</body>
+</html>
