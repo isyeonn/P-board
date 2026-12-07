@@ -1,5 +1,5 @@
 /*
- * 햄버거 메뉴 + 전체 화면 오버레이.
+ * 햄버거 메뉴 + 오른쪽 절반 슬라이드 패널 (바깥 영역 클릭 시 닫힘).
  * - 왼쪽: 현재 페이지에서 data-menu="이름" 이 붙은 요소를 자동으로 모아 섹션 메뉴를 만듭니다.
  * - 오른쪽: assets/boards.js 의 MOODBOARDS 목록으로 무드보드(Vol) 메뉴를 만듭니다.
  * 새 페이지에서는 <head> 에 menu.css, </body> 앞에 boards.js → menu.js 만 넣으면 됩니다.
@@ -48,6 +48,11 @@
     '<div><h4>Mood Boards</h4><ol class="mb-boards">' + boardHtml + "</ol></div>" +
     '<div class="mb-foot">P-BOARD · MOOD BOARD ARCHIVE</div>';
 
+  var backdrop = document.createElement("div");
+  backdrop.className = "mb-backdrop";
+  backdrop.addEventListener("click", function () { setOpen(false); });
+
+  document.body.appendChild(backdrop);
   document.body.appendChild(nav);
   document.body.appendChild(btn);
 

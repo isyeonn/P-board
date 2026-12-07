@@ -8,7 +8,7 @@
   (최초 1회: 저장소 Settings → Pages → Source 를 **GitHub Actions** 로 설정)
 
 ## 메뉴 / 새 무드보드 추가
-- 오른쪽 위 **Menu** 버튼 → 전체 화면 메뉴 (왼쪽: 현재 보드의 섹션, 오른쪽: 무드보드 Vol 목록)
+- 오른쪽 위 **Menu** 버튼 → 오른쪽 절반 슬라이드 메뉴 (위: 현재 보드의 섹션, 아래: 무드보드 Vol 목록)
 - 섹션 메뉴: 페이지 안 요소에 `data-menu="이름"` 만 붙이면 자동으로 메뉴에 나타납니다.
 - 새 무드보드: `boards/vol02.html` 같은 페이지를 만들고 `assets/boards.js` 에 한 줄 추가.
   새 페이지에는 `<link rel="stylesheet" href="../assets/menu.css">` 와
