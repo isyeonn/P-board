@@ -6,3 +6,10 @@
 - 로컬에서 보기: `index.html`을 브라우저로 열기.
 - 자동 배포: `main` 브랜치에 push하면 GitHub Actions가 GitHub Pages로 자동 배포합니다.
   (최초 1회: 저장소 Settings → Pages → Source 를 **GitHub Actions** 로 설정)
+
+## 메뉴 / 새 무드보드 추가
+- 오른쪽 위 **Menu** 버튼 → 전체 화면 메뉴 (왼쪽: 현재 보드의 섹션, 오른쪽: 무드보드 Vol 목록)
+- 섹션 메뉴: 페이지 안 요소에 `data-menu="이름"` 만 붙이면 자동으로 메뉴에 나타납니다.
+- 새 무드보드: `boards/vol02.html` 같은 페이지를 만들고 `assets/boards.js` 에 한 줄 추가.
+  새 페이지에는 `<link rel="stylesheet" href="../assets/menu.css">` 와
+  `<script src="../assets/boards.js"></script><script src="../assets/menu.js"></script>` 를 넣으면 됩니다.

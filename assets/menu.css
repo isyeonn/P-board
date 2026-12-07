@@ -1,0 +1,41 @@
+.mb-menu-btn{position:fixed;top:22px;right:24px;z-index:1001;display:flex;align-items:center;gap:10px;
+  background:rgba(250,246,239,.85);backdrop-filter:blur(6px);border:1px solid #e4d8c6;border-radius:999px;
+  padding:9px 16px 9px 14px;cursor:pointer;font:500 .68rem/1 "Noto Sans KR",system-ui,sans-serif;
+  letter-spacing:.3em;text-transform:uppercase;color:#221710;transition:background .3s,color .3s,border-color .3s}
+.mb-menu-btn:hover{background:#4a2e1c;color:#f3eadc;border-color:#4a2e1c}
+.mb-menu-btn .bars{width:18px;height:10px;position:relative}
+.mb-menu-btn .bars::before,.mb-menu-btn .bars::after{content:"";position:absolute;left:0;right:0;height:1.5px;background:currentColor;transition:transform .4s,top .4s}
+.mb-menu-btn .bars::before{top:0}.mb-menu-btn .bars::after{top:8px}
+.mb-open .mb-menu-btn{background:transparent;color:#f3eadc;border-color:rgba(243,234,220,.35)}
+.mb-open .mb-menu-btn .bars::before{top:4px;transform:rotate(45deg)}
+.mb-open .mb-menu-btn .bars::after{top:4px;transform:rotate(-45deg)}
+
+.mb-overlay{position:fixed;inset:0;z-index:1000;background:#4a2e1c;color:#f3eadc;display:grid;
+  grid-template-columns:1.1fr 1fr;gap:6vw;padding:110px 7vw 60px;overflow-y:auto;
+  clip-path:circle(0% at calc(100% - 70px) 42px);transition:clip-path .7s cubic-bezier(.7,0,.2,1);visibility:hidden}
+.mb-open .mb-overlay{clip-path:circle(150% at calc(100% - 70px) 42px);visibility:visible}
+.mb-open{overflow:hidden}
+.mb-overlay h4{font:500 .66rem/1 "Noto Sans KR",sans-serif;letter-spacing:.35em;text-transform:uppercase;color:#d6a57a;
+  padding-bottom:16px;margin-bottom:10px;border-bottom:1px solid rgba(243,234,220,.18)}
+.mb-overlay ol{list-style:none;margin:0;padding:0}
+.mb-sections a{display:flex;align-items:baseline;gap:18px;padding:6px 0;text-decoration:none;color:#f3eadc;
+  font:400 clamp(2.2rem,5.2vw,4.4rem)/1.1 "Cormorant Garamond",Georgia,serif;
+  opacity:0;transform:translateY(24px);transition:opacity .5s,transform .5s,color .3s}
+.mb-sections a small{font:400 .7rem/1 "Noto Sans KR",sans-serif;letter-spacing:.2em;color:#c48a55}
+.mb-sections a:hover{color:#d6a57a;font-style:italic}
+.mb-boards li{border-bottom:1px solid rgba(243,234,220,.12);opacity:0;transform:translateY(24px);transition:opacity .5s,transform .5s}
+.mb-boards a,.mb-boards span.soon{display:grid;grid-template-columns:44px 1fr auto;align-items:center;gap:12px;
+  padding:18px 0;color:#f3eadc;text-decoration:none}
+.mb-boards .v{font:400 .7rem/1 "Noto Sans KR",sans-serif;letter-spacing:.2em;color:#c48a55}
+.mb-boards .t{font:400 1.6rem/1.15 "Cormorant Garamond",Georgia,serif}
+.mb-boards .g{display:block;font:300 .72rem/1.4 "Noto Sans KR",sans-serif;color:rgba(243,234,220,.55);margin-top:4px}
+.mb-boards .arrow{transition:transform .3s}
+.mb-boards a:hover .t{font-style:italic;color:#d6a57a}
+.mb-boards a:hover .arrow{transform:translateX(6px)}
+.mb-boards .current .arrow::after{content:"Now viewing";font-size:.6rem;letter-spacing:.25em;text-transform:uppercase;color:#d6a57a}
+.mb-boards .current .arrow{font-size:0}
+.mb-boards span.soon{opacity:.4;cursor:default}
+.mb-open .mb-sections a,.mb-open .mb-boards li{opacity:1;transform:none}
+.mb-foot{grid-column:1/-1;align-self:end;font-size:.68rem;letter-spacing:.2em;color:rgba(243,234,220,.4)}
+@media (max-width:820px){.mb-overlay{grid-template-columns:1fr;gap:48px}}
+@media (prefers-reduced-motion:reduce){.mb-overlay,.mb-sections a,.mb-boards li{transition:none}}
