@@ -31,6 +31,10 @@
   /* hero illustration */
   .hero{grid-column:1/8;grid-row:span 6;background:radial-gradient(ellipse at 30% 20%,#efe2cf,#d9c4a8 70%);display:flex;align-items:center;justify-content:center}
   .hero svg{width:78%;max-width:560px;filter:drop-shadow(0 30px 30px rgba(74,46,28,.28))}
+  .hero img{width:82%;max-width:600px;max-height:92%;object-fit:contain;mix-blend-mode:multiply;filter:drop-shadow(0 30px 30px rgba(74,46,28,.22))}
+  .hero svg.fallback{display:none}
+  .hero.img-failed img{display:none}
+  .hero.img-failed svg.fallback{display:block}
 
   /* swatches */
   .palette{grid-column:8/13;grid-row:span 3;display:grid;grid-template-columns:repeat(5,1fr);background:#fff}
@@ -113,7 +117,10 @@
 
     <!-- Hero: illustrated mini pouch -->
     <div class="tile hero">
-      <svg viewBox="0 0 400 300" xmlns="http://www.w3.org/2000/svg" aria-label="미니 파우치 일러스트">
+      <img src="https://kr.louisvuitton.com/images/is/image/lv/1/PP_VP_L/louis-vuitton-mini-pochette-accessoires--M58009_PM2_Front%20view.png?wid=1440&amp;hei=1440"
+           alt="Mini Pochette 정면 이미지" referrerpolicy="no-referrer" loading="eager"
+           onerror="this.parentElement.classList.add('img-failed')">
+      <svg class="fallback" viewBox="0 0 400 300" xmlns="http://www.w3.org/2000/svg" aria-label="미니 파우치 일러스트">
         <defs>
           <pattern id="dots" width="26" height="26" patternUnits="userSpaceOnUse">
             <rect width="26" height="26" fill="#6b4428"/>
@@ -148,7 +155,7 @@
         <!-- stitch -->
         <rect x="78" y="164" width="244" height="94" rx="6" fill="none" stroke="#d6a57a" stroke-opacity=".5" stroke-dasharray="4 4"/>
       </svg>
-      <span class="label dark">Key Piece — The Mini Pouch</span>
+      <span class="label dark">Key Piece — Mini Pochette · Image © Louis Vuitton</span>
     </div>
 
     <!-- Palette -->
@@ -265,7 +272,7 @@
 
 <footer>
   <span>Mood Board — Mini Pochette Study</span>
-  <span>개인 스타일링 레퍼런스용 팬 무드보드입니다. 브랜드와 무관하며, 모든 이미지는 직접 그린 일러스트입니다.</span>
+  <span>개인 스타일링 레퍼런스용 팬 무드보드입니다. 브랜드와 무관합니다. 대표 이미지 © Louis Vuitton (공식 사이트 링크), 그 외 이미지는 직접 그린 일러스트입니다.</span>
 </footer>
 
 </body>
