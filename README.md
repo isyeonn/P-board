@@ -4,6 +4,7 @@
 
 - `index.html` 하나로 동작합니다 (외부 이미지 없음, 일러스트는 SVG/CSS로 직접 그림).
 - 로컬에서 보기: `index.html`을 브라우저로 열기.
+- 가격 자동 갱신: 매일 09:17(KST) GitHub Actions가 `scripts/fetch_price.py`로 공식 페이지 가격을 읽어 `assets/price.json`에 넣고 재배포합니다. 읽기 실패 시 "공식 사이트에서 확인" 링크가 표시됩니다.
 - 자동 배포: `main` 브랜치에 push하면 GitHub Actions가 GitHub Pages로 자동 배포합니다.
   (최초 1회: 저장소 Settings → Pages → Source 를 **GitHub Actions** 로 설정)
 

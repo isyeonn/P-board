@@ -4,6 +4,8 @@ on:
   push:
     branches: ["main"]
   workflow_dispatch:
+  schedule:
+    - cron: "17 0 * * *"   # 매일 09:17 KST — 가격 갱신 후 재배포
 
 permissions:
   contents: read
@@ -22,6 +24,9 @@ jobs:
       url: ${{ steps.deployment.outputs.page_url }}
     steps:
       - uses: actions/checkout@v4
+      - name: Fetch latest price
+        run: python3 scripts/fetch_price.py
+        continue-on-error: true
       - uses: actions/configure-pages@v5
         with:
           enablement: true
