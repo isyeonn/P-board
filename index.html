@@ -190,6 +190,7 @@
         <dt>Closure</dt><dd>지퍼</dd>
         <dt>Strap</dt><dd>탈착 가능한 골드 체인 (손목 / 핸들 연결)</dd>
         <dt>Ref.</dt><dd>M58009</dd>
+        <dt>Price</dt><dd id="price"><a href="https://kr.louisvuitton.com/kor-kr/products/mini-pochette-accessoires-monogram-001025/M58009" target="_blank" rel="noopener" style="color:inherit">공식 사이트에서 확인 ↗</a></dd>
       </dl>
     </div>
 
@@ -295,6 +296,14 @@
   <span>개인 스타일링 레퍼런스용 팬 무드보드입니다. 브랜드와 무관합니다. 대표 이미지 © <a href="https://kr.louisvuitton.com" style="color:inherit">Louis Vuitton</a> (공식 사이트에서 직접 불러옴), 그 외 이미지는 직접 그린 일러스트입니다.</span>
 </footer>
 
+<script>
+  // assets/price.json (매일 자동 갱신) 에서 가격을 읽어 스펙 표에 표시
+  fetch("assets/price.json", {cache: "no-store"}).then(r => r.json()).then(d => {
+    if (!d.display) return;
+    const el = document.getElementById("price");
+    el.innerHTML = '<b style="font-weight:500">' + d.display + '</b> <small style="opacity:.6">· ' + d.checked_at.split(" ")[0] + ' 기준</small>';
+  }).catch(() => {});
+</script>
 <script src="assets/boards.js"></script>
 <script src="assets/menu.js"></script>
 </body>
