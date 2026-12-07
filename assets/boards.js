@@ -7,5 +7,6 @@
  */
 window.MOODBOARDS = [
   { vol: "01", title: "Mini Pochette", tagline: "Cocoa · Patina · Brass", href: "index.html" },
-  { vol: "02", title: "Coming soon", tagline: "Next mood in progress", soon: true }
+  { vol: "02", title: "Pochette Eva", tagline: "Espresso · Champagne · Noir", href: "boards/pochette-eva.html" },
+  { vol: "03", title: "GG Chain Mini", tagline: "Beige · Ebony · Milano", href: "boards/gucci-gg-chain-mini.html" }
 ];
